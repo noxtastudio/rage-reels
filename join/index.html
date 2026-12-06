@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a room · Rage & Reels</title>
+<meta name="description" content="A friend invited you to a Rage & Reels room.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .code { font-family: "Abril Fatface", Georgia, serif; font-size: 72px; letter-spacing: 12px; text-align: center; margin: 8px 0 4px; }
+  .open { display: block; text-align: center; background: var(--red); color: var(--cream); text-decoration: none; font-family: "Abril Fatface", Georgia, serif;
+          font-size: 30px; padding: 18px; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 6px 0 var(--ink); margin: 22px 0; }
+  .small { text-align: center; color: var(--soft); }
+  @media (max-width: 480px) { .code { font-size: 54px; letter-spacing: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icon.png" alt="Rage & Reels icon: an angry cartoon ball">
+    <div>
+      <h1>You're invited!</h1>
+      <p class="tag">A friend wants you in their Rage &amp; Reels room.</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <p class="small" style="margin:0">Room code</p>
+    <p class="code" id="code">····</p>
+  </div>
+
+  <a class="open" id="open" href="ragereels://join/">Open in Rage &amp; Reels</a>
+
+  <p class="small">If nothing happens, open the game and type the code on the title screen, then tap JOIN.</p>
+  <p class="small">Don't have the game yet? <a id="get" href="../">Get Rage &amp; Reels</a>. The first three reels are free. When the friend who hosts owns the full game, you play all of it free.</p>
+
+  <footer>© 2026 Noxta Studio · <a href="../">Rage &amp; Reels</a> · <a href="../privacy.html">Privacy</a></footer>
+</main>
+<script>
+  // The code comes after the # (join/#ABCD), so it never reaches a server log.
+  var code = (location.hash || "").replace("#", "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  if (code) {
+    document.getElementById("code").textContent = code;
+    var link = "ragereels://join/" + code;
+    document.getElementById("open").href = link;
+    setTimeout(function () { location.href = link; }, 400);
+  }
+</script>
+</body>
+</html>
